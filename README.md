@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-A manually invoked Claude Code skill for debugging and implementing changes across multiple files. Follow one input from the UI to the code that decides the result, then test a case that would catch an incorrect fix.
+A Claude Code skill with [manual or automatic invocation](#setup) for debugging and implementing changes across multiple files. Follow one input from the UI to the code that decides the result, then test a case that would catch an incorrect fix.
 
 **In four paired runs of one role-filter task, DeepSeek V4.1 Flash took 60.55% less time in total with the playbook instructions.** Both groups passed all four functional checks. This is a result for one task, not a general speed or accuracy claim.
 
@@ -42,12 +42,17 @@ A useful answer identifies the first mismatch, cites the relevant code, and dist
 
 ## Setup
 
-Copy [SKILL.md](SKILL.md) into **one** of these locations:
+Choose **one** file. Both use the same instructions and `/astra-playbook` command.
+
+- [Automatic + manual](auto/SKILL.md): Describe the task directly, e.g. “Why does selecting Disabled return all accounts?” The model decides whether to invoke the skill. The benchmark above did not measure automatic selection.
+- [Manual only](SKILL.md): Start your request with `/astra-playbook`.
+
+Copy the selected `SKILL.md` to **one** location below. To switch modes, replace that file:
 
 - Project only: `.claude/skills/astra-playbook/SKILL.md`
 - Personal: `~/.claude/skills/astra-playbook/SKILL.md`
 
-Invoke `/astra-playbook` followed by the task. The skill sets `disable-model-invocation: true` for manual use. It contains instructions only: no hooks, scripts, or bundled dependencies. It does not enforce permissions or provide a sandbox.
+The skill contains instructions only: no hooks, scripts, or bundled dependencies. It does not enforce permissions or provide a sandbox.
 
 ## Release integrity
 

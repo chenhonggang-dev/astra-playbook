@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.0 — 2026-12-31
+
+- Add [automatic invocation](auto/SKILL.md) as an alternative to the unchanged manual [SKILL.md](SKILL.md). Both share the same instructions and command.
+
 ## v1.0.0 — 2026-12-31
 
 Initial frozen version of the manually invoked skill.
